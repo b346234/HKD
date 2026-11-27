@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>函館漫旅・浪漫散策與美食指南</title>
+    <title>函館漫旅・清新抹茶綠與米色版指南</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Noto Sans TC & Playfair Display -->
@@ -16,15 +16,15 @@
                 extend: {
                     colors: {
                         hakodate: {
-                            50: '#f9f6f0',
-                            100: '#f0e9dc',
-                            200: '#ded3be',
-                            600: '#8c7b66',
-                            700: '#6e5e4b',
-                            800: '#4a3f33',
-                            accent: '#c2785c', // 暖色磚紅 (呼應金森倉庫與幸運小丑)
-                            blue: '#4a709c',    // 海港藍
-                            cream: '#fdfbf7',
+                            50: '#f6f8f5',
+                            100: '#e2e8df',
+                            200: '#c5d3c0',
+                            600: '#5a6b55',
+                            700: '#44523f',
+                            800: '#2c3629',
+                            accent: '#52794c', // 清新抹茶綠主色
+                            blue: '#59788e',    // 雅致灰藍
+                            cream: '#f9f8f5',   // 溫潤米色背景
                         }
                     },
                     fontFamily: {
@@ -38,13 +38,13 @@
     <style>
         body {
             font-family: 'Noto Sans TC', sans-serif;
-            background-color: #fdfbf7;
-            color: #4a3f33;
+            background-color: #f9f8f5;
+            color: #2c3629;
         }
         .glass-card {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(10px);
-            border: 1px solid rgba(222, 211, 190, 0.5);
+            border: 1px solid rgba(197, 211, 192, 0.5);
         }
     </style>
 </head>
@@ -55,11 +55,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
             <div class="flex items-center space-x-3 cursor-pointer" onclick="switchTab('overview')">
                 <div class="w-10 h-10 rounded-full bg-hakodate-accent text-white flex items-center justify-center shadow-md">
-                    <i class="fa-solid fa-snowflake text-lg"></i>
+                    <i class="fa-solid fa-leaf text-lg"></i>
                 </div>
                 <div>
                     <h1 class="font-serif text-xl sm:text-2xl font-bold tracking-wider text-hakodate-800">函館漫旅</h1>
-                    <p class="text-xs text-hakodate-600 tracking-widest">HAKODATE TRIP GUIDE</p>
+                    <p class="text-xs text-hakodate-600 tracking-widest">MATCHA & BEIGE EDITION</p>
                 </div>
             </div>
 
@@ -112,15 +112,15 @@
             <!-- Hero Banner -->
             <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-hakodate-800 text-white">
                 <div class="absolute inset-0 bg-gradient-to-r from-hakodate-800/90 via-hakodate-800/60 to-transparent z-10"></div>
-                <img src="https://placehold.co/1200x500/4a3f33/f0e9dc?text=Hakodate+Romantic+Winter" alt="函館風景" class="w-full h-[420px] object-cover opacity-60 transform hover:scale-105 transition duration-700">
+                <img src="https://placehold.co/1200x500/44523f/e2e8df?text=Hakodate+Matcha+Edition" alt="函館風景" class="w-full h-[420px] object-cover opacity-65 transform hover:scale-105 transition duration-700">
                 <div class="absolute inset-0 z-20 flex flex-col justify-center px-6 sm:px-12 lg:px-16 max-w-2xl space-y-4">
-                    <span class="bg-hakodate-accent text-white text-xs sm:text-sm uppercase tracking-widest px-3 py-1 rounded-full w-max font-medium">北海道・道南浪漫之旅</span>
+                    <span class="bg-hakodate-accent text-white text-xs sm:text-sm uppercase tracking-widest px-3 py-1 rounded-full w-max font-medium">清新抹茶綠與米色調・道南之旅</span>
                     <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">探索函館的紅磚倉庫、浪漫坂道與晨間海鮮</h2>
                     <p class="text-hakodate-100 text-sm sm:text-base leading-relaxed font-light">
-                        融合異國風情的元町教會群、俯瞰星形要塞的五稜郭、暖心道地的鹽拉麵與活烏賊，展開一場難忘的北國之旅。
+                        融合異國風情的元町教會群、俯瞰星形要塞的五稜郭、暖心道地的鹽拉麵與活烏賊，在溫潤米色與抹茶綠的美學氛圍中展開旅程。
                     </p>
                     <div class="pt-2 flex flex-wrap gap-3">
-                        <button onclick="switchTab('itinerary')" class="bg-hakodate-accent hover:bg-amber-700 text-white px-6 py-3 rounded-full font-medium shadow-lg transition transform hover:-translate-y-0.5 flex items-center">
+                        <button onclick="switchTab('itinerary')" class="bg-hakodate-accent hover:bg-hakodate-700 text-white px-6 py-3 rounded-full font-medium shadow-lg transition transform hover:-translate-y-0.5 flex items-center">
                             查看每日行程 <i class="fa-solid fa-arrow-right ml-2"></i>
                         </button>
                         <button onclick="switchTab('attractions')" class="glass-card text-hakodate-800 hover:bg-white px-6 py-3 rounded-full font-medium shadow-md transition">
@@ -141,7 +141,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                     <!-- 住宿與交通 -->
                     <div onclick="filterAndSwitch('住宿與交通')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer group border border-hakodate-200">
-                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
+                        <div class="w-12 h-12 rounded-xl bg-hakodate-100 text-hakodate-700 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
                             <i class="fa-solid fa-hotel text-xl"></i>
                         </div>
                         <h4 class="font-bold text-lg text-hakodate-800 mb-1">住宿與交通樞紐</h4>
@@ -150,7 +150,7 @@
                     </div>
                     <!-- 美食與甜點 -->
                     <div onclick="filterAndSwitch('美食與甜點')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer group border border-hakodate-200">
-                        <div class="w-12 h-12 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
                             <i class="fa-solid fa-utensils text-xl"></i>
                         </div>
                         <h4 class="font-bold text-lg text-hakodate-800 mb-1">美食與甜點</h4>
@@ -159,7 +159,7 @@
                     </div>
                     <!-- 著名景點 -->
                     <div onclick="filterAndSwitch('著名景點')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer group border border-hakodate-200">
-                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
+                        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-800 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
                             <i class="fa-solid fa-camera-retro text-xl"></i>
                         </div>
                         <h4 class="font-bold text-lg text-hakodate-800 mb-1">著名景點</h4>
@@ -168,7 +168,7 @@
                     </div>
                     <!-- 溫泉與郊區 -->
                     <div onclick="filterAndSwitch('溫泉與郊區')" class="glass-card p-6 rounded-2xl shadow-sm hover:shadow-md transition cursor-pointer group border border-hakodate-200">
-                        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
+                        <div class="w-12 h-12 rounded-xl bg-stone-200 text-stone-700 flex items-center justify-center mb-4 group-hover:bg-hakodate-accent group-hover:text-white transition">
                             <i class="fa-solid fa-hot-tub-person text-xl"></i>
                         </div>
                         <h4 class="font-bold text-lg text-hakodate-800 mb-1">溫泉與郊區</h4>
@@ -225,13 +225,12 @@
                     </div>
 
                     <div class="mt-6 space-y-6">
-                        <!-- タイムライン項目 1 -->
                         <div class="flex items-start space-x-4">
                             <div class="w-10 h-10 rounded-full bg-hakodate-accent text-white flex items-center justify-center font-bold flex-shrink-0 shadow-md">1</div>
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">抵達函館與飯店Check-in</h4>
-                                    <span class="text-xs bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">住宿</span>
+                                    <span class="text-xs bg-stone-200 text-stone-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">住宿</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     搭乘班機抵達函館機場後，前往市區入住 <strong class="text-hakodate-800">MYSTAYS函館五稜郭酒店</strong> 寄放行李，整備後搭乘市電出發。
@@ -239,32 +238,30 @@
                             </div>
                         </div>
 
-                        <!-- タイムライン項目 2 -->
                         <div class="flex items-start space-x-4">
                             <div class="w-10 h-10 rounded-full bg-hakodate-accent text-white flex items-center justify-center font-bold flex-shrink-0 shadow-md">2</div>
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">八幡坂與金森紅磚倉庫散策</h4>
-                                    <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">著名景點</span>
+                                    <span class="text-xs bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">著名景點</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     前往「十字街」站，漫步至經典的 <strong class="text-hakodate-800">八幡坂</strong> 欣賞筆直通往海港的絕美斜坡街道，接著到 <strong class="text-hakodate-800">金森紅磚倉庫</strong> 逛街、拍照與造訪綠之島。
                                 </p>
                                 <div class="flex items-center space-x-3">
                                     <a href="https://maps.google.com/?q=八幡坂" target="_blank" class="text-xs bg-white border border-hakodate-200 hover:bg-hakodate-50 px-3 py-1.5 rounded-lg font-medium text-hakodate-700 inline-flex items-center">
-                                        <i class="fa-solid fa-map-pin text-rose-500 mr-1.5"></i> Google 地圖：八幡坂
+                                        <i class="fa-solid fa-map-pin text-hakodate-accent mr-1.5"></i> Google 地圖：八幡坂
                                     </a>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- タイムライン項目 3 -->
                         <div class="flex items-start space-x-4">
                             <div class="w-10 h-10 rounded-full bg-hakodate-accent text-white flex items-center justify-center font-bold flex-shrink-0 shadow-md">3</div>
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">晚餐：幸運小丑漢堡與大門橫丁居酒屋</h4>
-                                    <span class="text-xs bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食與甜點</span>
+                                    <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食與甜點</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     晚餐品嚐函館限定人氣美食 <strong class="text-hakodate-800">幸運小丑漢堡（海灣地區本店）</strong> 或長谷川商店烤豬肉串便當。夜晚可至 <strong class="text-hakodate-800">大門橫丁</strong> 感受懷舊居酒屋熱鬧氛圍。
@@ -294,7 +291,7 @@
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">函館朝市：澎湃海鮮丼早餐</h4>
-                                    <span class="text-xs bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食</span>
+                                    <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     清晨前往 <strong class="text-hakodate-800">函館朝市</strong>，在「きくよ食堂本店」或「一花亭たびじ」享用新鮮的活烏賊舞動丼與三色海鮮丼，體驗釣烏賊樂趣。
@@ -307,7 +304,7 @@
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">五稜郭公園與五稜郭塔</h4>
-                                    <span class="text-xs bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">著名景點</span>
+                                    <span class="text-xs bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">著名景點</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     搭市電至「五稜郭公園前」，登上 <strong class="text-hakodate-800">五稜郭塔</strong> 俯瞰宏偉的星形要塞全景，漫步護城河畔歷史公園，下午品嚐 MILKISSIMO 義式冰淇淋與 SNAFFLE'S 起司蛋糕。
@@ -320,7 +317,7 @@
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">晚餐：成吉思汗烤羊肉 / 鹽拉麵味彩</h4>
-                                    <span class="text-xs bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食</span>
+                                    <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     晚餐造訪 <strong class="text-hakodate-800">成吉思汗大黑屋 函館五稜郭店</strong> 享用香嫩烤羊肉，或品嚐當地代表性美食 <strong class="text-hakodate-800">函館麺や 一文字</strong> 鹽拉麵。
@@ -340,7 +337,7 @@
                             <h3 class="font-serif text-2xl font-bold text-hakodate-800 mt-1">郊區自然雪景與溫泉放鬆之旅</h3>
                         </div>
                         <div class="hidden sm:flex items-center space-x-2 text-xs text-hakodate-600 bg-hakodate-100 px-3 py-1.5 rounded-full">
-                            <i class="fa-solid fa-mountain-sun text-teal-600"></i> 溫泉與自然
+                            <i class="fa-solid fa-mountain-sun text-emerald-700"></i> 溫泉與自然
                         </div>
                     </div>
 
@@ -350,7 +347,7 @@
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">大沼國定公園 / 七飯雪公園</h4>
-                                    <span class="text-xs bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">郊區景點</span>
+                                    <span class="text-xs bg-stone-200 text-stone-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">郊區景點</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     搭乘JR前往 <strong class="text-hakodate-800">大沼國定公園</strong> 欣賞湖中秀麗駒之岳雪景，或前往 <strong class="text-hakodate-800">Hakodate Nanae Snow Park</strong> 體驗纜車與壯麗雪景。
@@ -363,7 +360,7 @@
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">湯川溫泉與湯倉神社參拜</h4>
-                                    <span class="text-xs bg-teal-100 text-teal-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">溫泉</span>
+                                    <span class="text-xs bg-stone-200 text-stone-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">溫泉</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     返回市區後前往 <strong class="text-hakodate-800">湯川溫泉</strong> 參拜歷史悠久的 <strong class="text-hakodate-800">湯倉神社</strong>，隨後至谷地頭溫泉或當地錢湯放鬆身心。
@@ -376,7 +373,7 @@
                             <div class="glass-card p-5 rounded-2xl flex-grow border border-hakodate-200">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-2">
                                     <h4 class="font-bold text-lg text-hakodate-800">美味咖哩晚餐與賦歸</h4>
-                                    <span class="text-xs bg-rose-100 text-rose-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食</span>
+                                    <span class="text-xs bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full w-max mt-1 sm:mt-0">美食</span>
                                 </div>
                                 <p class="text-sm text-hakodate-600 leading-relaxed mb-3">
                                     晚餐品嚐知名湯咖哩名店 <strong class="text-hakodate-800">Soup Curry Begirama</strong> 或 India Curry Koike，帶著滿滿的回憶前往機場賦歸。
@@ -388,7 +385,7 @@
             </div>
         </section>
 
-        <!-- TAB 3: 景點與美食清單 (互動式卡片與搜尋過濾) -->
+        <!-- TAB 3: 景點與美食清單 -->
         <section id="tab-attractions" class="tab-content hidden space-y-8 animate-fadeIn">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
@@ -436,7 +433,7 @@
                         <span id="saved-count-label" class="text-xs bg-hakodate-100 text-hakodate-800 px-2.5 py-1 rounded-full font-bold">0 項</span>
                     </div>
                     <div id="saved-items-container" class="space-y-3">
-                        <!-- 动态填充 -->
+                        <!-- 動態填充 -->
                     </div>
                 </div>
 
@@ -446,7 +443,7 @@
                         <h3 class="font-serif text-xl font-bold text-hakodate-800 flex items-center">
                             <i class="fa-solid fa-suitcase-rolling text-hakodate-blue mr-2"></i> 北國裝備與行前檢查
                         </h3>
-                        <span class="text-xs bg-blue-50 text-blue-800 px-2.5 py-1 rounded-full font-bold">冬季北海道</span>
+                        <span class="text-xs bg-emerald-50 text-emerald-800 px-2.5 py-1 rounded-full font-bold">冬季北海道</span>
                     </div>
                     <div class="space-y-3" id="packing-list">
                         <label class="flex items-center space-x-3 p-3 rounded-xl bg-white/60 border border-hakodate-200/50 cursor-pointer hover:bg-white transition">
@@ -478,53 +475,46 @@
 
     <!-- 頁腳 -->
     <footer class="mt-20 border-t border-hakodate-200 bg-white/55 py-8 text-center text-xs text-hakodate-600">
-        <p class="font-serif text-sm font-bold text-hakodate-800 mb-1">函館漫旅行程規劃指南</p>
+        <p class="font-serif text-sm font-bold text-hakodate-800 mb-1">函館漫旅行程規劃指南（清新抹茶綠與米色版）</p>
         <p>結合 Google 地圖清單與在地精選推薦，祝您有個美好的北國假期！</p>
     </footer>
 
     <!-- JavaScript 互動邏輯 -->
     <script>
-        // 景點資料庫（整合自使用者的 CSV 與地圖清單）
         const attractionsData = [
-            // 住宿與交通
-            { id: 1, name: "MYSTAYS函館五稜郭酒店", category: "住宿與交通", desc: "前 Nets 函館酒店，位處五稜郭商圈交通樞紐，房間舒適乾淨。", tagColor: "bg-amber-100 text-amber-800", img: "https://placehold.co/600x400/e6d7c3/4a3f33?text=Hotel+Mystays" },
-            { id: 2, name: "函館機場", category: "住宿與交通", desc: "連接北海道道南與日本國內外的重要空運樞紐。", tagColor: "bg-amber-100 text-amber-800", img: "https://placehold.co/600x400/e6d7c3/4a3f33?text=Hakodate+Airport" },
-            { id: 3, name: "函館站前 / 十字街", category: "住宿與交通", desc: "函館市電交會點與JR車站，前往各大景點的最便利出發站。", tagColor: "bg-amber-100 text-amber-800", img: "https://placehold.co/600x400/e6d7c3/4a3f33?text=Hakodate+Station" },
+            { id: 1, name: "MYSTAYS函館五稜郭酒店", category: "住宿與交通", desc: "前 Nets 函館酒店，位處五稜郭商圈交通樞紐，房間舒適乾淨。", tagColor: "bg-stone-200 text-stone-800", img: "https://placehold.co/600x400/e2e8df/2c3629?text=Hotel+Mystays" },
+            { id: 2, name: "函館機場", category: "住宿與交通", desc: "連接北海道道南與日本國內外的重要空運樞紐。", tagColor: "bg-stone-200 text-stone-800", img: "https://placehold.co/600x400/e2e8df/2c3629?text=Hakodate+Airport" },
+            { id: 3, name: "函館站前 / 十字街", category: "住宿與交通", desc: "函館市電交會點與JR車站，前往各大景點的最便利出發站。", tagColor: "bg-stone-200 text-stone-800", img: "https://placehold.co/600x400/e2e8df/2c3629?text=Hakodate+Station" },
             
-            // 美食與甜點
-            { id: 4, name: "味処 きくよ食堂 本店", category: "美食與甜點", desc: "函館朝市內極具人氣的海鮮丼名店，必嚐三色海鮮丼。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Kikuyo+Shokudo" },
-            { id: 5, name: "海鮮丼 一花亭たびじ", category: "美食與甜點", desc: "以活烏賊舞動丼聞名，口感Q彈鮮甜，朝市必訪。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Ichanya+Tabiji" },
-            { id: 6, name: "村上海膽 函館站前店", category: "美食與甜點", desc: "不使用明礬的頂級新鮮海膽丼，鮮甜濃郁入口即化。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Murakami+Uni" },
-            { id: 7, name: "幸運小丑漢堡（各分店）", category: "美食與甜點", desc: "函館獨家傳奇速食店，招牌炸雞堡與薯條人氣爆棚。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Lucky+Pierrot" },
-            { id: 8, name: "Pastry SNAFFLE'S", category: "美食與甜點", desc: "入口即化的輕乳酪蛋糕（Catchcake），函館代表性伴手禮。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Snaffles+Cheesecake" },
-            { id: 9, name: "MILKISSIMO 函館五稜郭塔店", category: "美食與甜點", desc: "嚴選道南優質牛奶製作的義式冰淇淋，風味濃郁。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Milkissimo" },
-            { id: 10, name: "長谷川商店 (Hasegawa Store)", category: "美食與甜點", desc: "便利商店結合現烤豬肉串便當，函館在地人的美味回憶。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Hasegawa+Store" },
-            { id: 11, name: "函館麺や 一文字 (味彩本店)", category: "美食與甜點", desc: "品嚐道地清爽澄澈的函館鹽拉麵與濃厚味噌拉麵。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Hakodate+Ramen" },
-            { id: 12, name: "成吉思汗大黑屋 函館五稜郭店", category: "美食與甜點", desc: "嚴選鮮嫩多汁的北海道成吉思汗烤羊肉專門店。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Genghis+Khan" },
-            { id: 13, name: "函館Hikari屋台 大門橫丁", category: "美食與甜點", desc: "集結數十家道地懷舊小店的屋台村，體驗在地夜生活。", tagColor: "bg-rose-100 text-rose-800", img: "https://placehold.co/600x400/f5d0d0/4a3f33?text=Daimon+Yokocho" },
+            { id: 4, name: "味処 きくよ食堂 本店", category: "美食與甜點", desc: "函館朝市內極具人氣的海鮮丼名店，必嚐三色海鮮丼。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Kikuyo+Shokudo" },
+            { id: 5, name: "海鮮丼 一花亭たびじ", category: "美食與甜點", desc: "以活烏賊舞動丼聞名，口感Q彈鮮甜，朝市必訪。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Ichanya+Tabiji" },
+            { id: 6, name: "村上海膽 函館站前店", category: "美食與甜點", desc: "不使用明礬的頂級新鮮海膽丼，鮮甜濃郁入口即化。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Murakami+Uni" },
+            { id: 7, name: "幸運小丑漢堡（各分店）", category: "美食與甜點", desc: "函館獨家傳奇速食店，招牌炸雞堡與薯條人氣爆棚。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Lucky+Pierrot" },
+            { id: 8, name: "Pastry SNAFFLE'S", category: "美食與甜點", desc: "入口即化的輕乳酪蛋糕（Catchcake），函館代表性伴手禮。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Snaffles+Cheesecake" },
+            { id: 9, name: "MILKISSIMO 函館五稜郭塔店", category: "美食與甜點", desc: "嚴選道南優質牛奶製作的義式冰淇淋，風味濃郁。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Milkissimo" },
+            { id: 10, name: "長谷川商店 (Hasegawa Store)", category: "美食與甜點", desc: "便利商店結合現烤豬肉串便當，函館在地人的美味回憶。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Hasegawa+Store" },
+            { id: 11, name: "函館麺や 一文字 (味彩本店)", category: "美食與甜點", desc: "品嚐道地清爽澄澈的函館鹽拉麵與濃厚味噌拉麵。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Hakodate+Ramen" },
+            { id: 12, name: "成吉思汗大黑屋 函館五稜郭店", category: "美食與甜點", desc: "嚴選鮮嫩多汁的北海道成吉思汗烤羊肉專門店。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Genghis+Khan" },
+            { id: 13, name: "函館Hikari屋台 大門橫丁", category: "美食與甜點", desc: "集結數十家道地懷舊小店的屋台村，體驗在地夜生活。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Daimon+Yokocho" },
 
-            // 著名景點
-            { id: 14, name: "八幡坂", category: "著名景點", desc: "筆直延伸至港口的浪漫斜坡，浪漫日劇與廣告的熱門取景地。", tagColor: "bg-blue-100 text-blue-800", img: "https://placehold.co/600x400/d0e1f5/4a3f33?text=Hachiman-zaka" },
-            { id: 15, name: "金森紅磚倉庫", category: "著名景點", desc: "座落海港旁的紅磚倉庫群，現改建為質感選物與甜點商場。", tagColor: "bg-blue-100 text-blue-800", img: "https://placehold.co/600x400/d0e1f5/4a3f33?text=Kanemori+Warehouse" },
-            { id: 16, name: "綠之島", category: "著名景點", desc: "位於港灣內的人工綠化島嶼，散步看海與拍照的好去處。", tagColor: "bg-blue-100 text-blue-800", img: "https://placehold.co/600x400/d0e1f5/4a3f33?text=Midori+no+Shima" },
-            { id: 17, name: "五稜郭公園與五稜郭塔", category: "著名景點", desc: "日本第一座西式星形要塞，登塔可俯瞰壯麗的星形護城河。", tagColor: "bg-blue-100 text-blue-800", img: "https://placehold.co/600x400/d0e1f5/4a3f33?text=Goryokaku+Tower" },
+            { id: 14, name: "八幡坂", category: "著名景點", desc: "筆直延伸至港口的浪漫斜坡，浪漫日劇與廣告的熱門取景地。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Hachiman-zaka" },
+            { id: 15, name: "金森紅磚倉庫", category: "著名景點", desc: "座落海港旁的紅磚倉庫群，現改建為質感選物與甜點商場。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Kanemori+Warehouse" },
+            { id: 16, name: "綠之島", category: "著名景點", desc: "位於港灣內的人工綠化島嶼，散步看海與拍照的好去處。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Midori+no+Shima" },
+            { id: 17, name: "五稜郭公園與五稜郭塔", category: "著名景點", desc: "日本第一座西式星形要塞，登塔可俯瞰壯麗的星形護城河。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Goryokaku+Tower" },
 
-            // 溫泉與郊區
-            { id: 18, name: "大沼國定公園", category: "溫泉與郊區", desc: "擁有美麗湖泊與駒之岳火山景致的國家公園，四季景色宜人。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cfe8e6/4a3f33?text=Onuma+Park" },
-            { id: 19, name: "Hakodate Nanae Snow Park", category: "溫泉與郊區", desc: "擁有壯麗纜車與絕美雪景的滑雪與賞景勝地。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cfe8e6/4a3f33?text=Nanae+Snow+Park" },
-            { id: 20, name: "湯川溫泉（湯倉神社）", category: "溫泉與郊區", desc: "歷史悠久的溫泉鄉，參拜湯倉神社並享受溫泉舒緩身心。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cfe8e6/4a3f33?text=Yunokawa+Hot+Spring" },
-            { id: 21, name: "谷地頭溫泉", category: "溫泉與郊區", desc: "在地人喜愛的天然溫泉澡堂，泉質優良且充滿昭和風情。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cfe8e6/4a3f33?text=Yachigashira+温泉" }
+            { id: 18, name: "大沼國定公園", category: "溫泉與郊區", desc: "擁有美麗湖泊與駒之岳火山景致的國家公園，四季景色宜人。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Onuma+Park" },
+            { id: 19, name: "Hakodate Nanae Snow Park", category: "溫泉與郊區", desc: "擁有壯麗纜車與絕美雪景的滑雪與賞景勝地。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Nanae+Snow+Park" },
+            { id: 20, name: "湯川溫泉（湯倉神社）", category: "溫泉與郊區", desc: "歷史悠久的溫泉鄉，參拜湯倉神社並享受溫泉舒緩身心。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Yunokawa+Hot+Spring" },
+            { id: 21, name: "谷地頭溫泉", category: "溫泉與郊區", desc: "在地人喜愛的天然溫泉澡堂，泉質優良且充滿昭和風情。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Yachigashira+Hot+Spring" }
         ];
 
         let currentFilter = 'All';
-        let savedItems = JSON.parse(localStorage.getItem('hakodate_saved_items')) || [];
+        let savedItems = JSON.parse(localStorage.getItem('hakodate_matcha_saved_items')) || [];
 
-        // Tab 切換邏輯
         function switchTab(tabId) {
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
             document.getElementById(`tab-${tabId}`).classList.remove('hidden');
 
-            // 更新桌面版導覽列樣式
             document.querySelectorAll('.nav-btn').forEach(btn => {
                 btn.classList.remove('bg-hakodate-100/80', 'shadow-sm', 'text-hakodate-800');
                 btn.classList.add('text-hakodate-700', 'hover:bg-hakodate-100/50');
@@ -543,7 +533,6 @@
             menu.classList.toggle('hidden');
         }
 
-        // 行程天數切換
         function switchDay(dayNum) {
             document.querySelectorAll('.day-panel').forEach(el => el.classList.add('hidden'));
             document.getElementById(`day-content-${dayNum}`).classList.remove('hidden');
@@ -557,7 +546,6 @@
             activeBtn.classList.add('bg-hakodate-accent', 'text-white');
         }
 
-        // 景點過濾與渲染
         function setFilter(category) {
             currentFilter = category;
             document.querySelectorAll('.filter-btn').forEach(btn => {
@@ -622,7 +610,6 @@
             }).join('');
         }
 
-        // 收藏功能
         function toggleSave(id) {
             const item = attractionsData.find(i => i.id === id);
             const index = savedItems.findIndex(s => s.id === id);
@@ -631,7 +618,7 @@
             } else {
                 savedItems.push(item);
             }
-            localStorage.setItem('hakodate_saved_items', JSON.stringify(savedItems));
+            localStorage.setItem('hakodate_matcha_saved_items', JSON.stringify(savedItems));
             updateSavedUI();
             renderAttractions();
         }
@@ -669,7 +656,6 @@
             `).join('');
         }
 
-        // 初始化
         window.onload = function() {
             renderAttractions();
             updateSavedUI();
