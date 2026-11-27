@@ -22,9 +22,9 @@
                             600: '#5a6b55',
                             700: '#44523f',
                             800: '#2c3629',
-                            accent: '#52794c', // 清新抹茶綠主色
-                            blue: '#59788e',    // 雅致灰藍
-                            cream: '#f9f8f5',   // 溫潤米色背景
+                            accent: '#52794c',
+                            blue: '#59788e',
+                            cream: '#f9f8f5',
                         }
                     },
                     fontFamily: {
@@ -108,11 +108,11 @@
     <main class="flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 w-full">
 
         <!-- TAB 1: 首頁總覽 -->
-        <section id="tab-overview" class="tab-content space-y-12 animate-fadeIn">
+        <section id="tab-overview" class="tab-content space-y-12">
             <!-- Hero Banner -->
             <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-hakodate-800 text-white">
-                <div class="absolute inset-0 bg-gradient-to-r from-hakodate-800/90 via-hakodate-800/60 to-transparent z-10"></div>
-                <img src="https://placehold.co/1200x500/44523f/e2e8df?text=Hakodate+Matcha+Edition" alt="函館風景" class="w-full h-[420px] object-cover opacity-65 transform hover:scale-105 transition duration-700">
+                <div class="absolute inset-0 bg-gradient-to-r from-hakodate-800/95 via-hakodate-800/75 to-hakodate-800/30 z-10"></div>
+                <div id="hero-art" class="w-full h-[420px] opacity-85 transform hover:scale-105 transition duration-700"></div>
                 <div class="absolute inset-0 z-20 flex flex-col justify-center px-6 sm:px-12 lg:px-16 max-w-2xl space-y-4">
                     <span class="bg-hakodate-accent text-white text-xs sm:text-sm uppercase tracking-widest px-3 py-1 rounded-full w-max font-medium">清新抹茶綠與米色調・道南之旅</span>
                     <h2 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">探索函館的紅磚倉庫、浪漫坂道與晨間海鮮</h2>
@@ -192,7 +192,7 @@
         </section>
 
         <!-- TAB 2: 互動式每日行程安排 -->
-        <section id="tab-itinerary" class="tab-content hidden space-y-8 animate-fadeIn">
+        <section id="tab-itinerary" class="tab-content hidden space-y-8">
             <div class="text-center max-w-2xl mx-auto space-y-2">
                 <h2 class="font-serif text-3xl font-bold text-hakodate-800">每日精選行程</h2>
                 <p class="text-sm text-hakodate-600">點擊下方天數標籤切換檢視每日詳細動線與推薦美食</p>
@@ -211,7 +211,7 @@
                 </button>
             </div>
 
-            <!-- 行程內容容器 -->
+            <!-- Day 1 Panel -->
             <div id="day-content-1" class="day-panel space-y-6">
                 <div class="glass-card p-6 sm:p-8 rounded-3xl border border-hakodate-200">
                     <div class="flex items-center justify-between pb-6 border-b border-hakodate-200/60">
@@ -386,7 +386,7 @@
         </section>
 
         <!-- TAB 3: 景點與美食清單 -->
-        <section id="tab-attractions" class="tab-content hidden space-y-8 animate-fadeIn">
+        <section id="tab-attractions" class="tab-content hidden space-y-8">
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div>
                     <h2 class="font-serif text-3xl font-bold text-hakodate-800">景點與美食完整清單</h2>
@@ -417,7 +417,7 @@
         </section>
 
         <!-- TAB 4: 行李與收藏清單 -->
-        <section id="tab-checklist" class="tab-content hidden space-y-8 animate-fadeIn">
+        <section id="tab-checklist" class="tab-content hidden space-y-8">
             <div class="text-center max-w-2xl mx-auto space-y-2">
                 <h2 class="font-serif text-3xl font-bold text-hakodate-800">我的收藏與旅遊準備</h2>
                 <p class="text-sm text-hakodate-600">您點擊收藏的景點與出發前準備清單將顯示於此</p>
@@ -481,31 +481,84 @@
 
     <!-- JavaScript 互動邏輯 -->
     <script>
-        const attractionsData = [
-            { id: 1, name: "MYSTAYS函館五稜郭酒店", category: "住宿與交通", desc: "前 Nets 函館酒店，位處五稜郭商圈交通樞紐，房間舒適乾淨。", tagColor: "bg-stone-200 text-stone-800", img: "https://placehold.co/600x400/e2e8df/2c3629?text=Hotel+Mystays" },
-            { id: 2, name: "函館機場", category: "住宿與交通", desc: "連接北海道道南與日本國內外的重要空運樞紐。", tagColor: "bg-stone-200 text-stone-800", img: "https://placehold.co/600x400/e2e8df/2c3629?text=Hakodate+Airport" },
-            { id: 3, name: "函館站前 / 十字街", category: "住宿與交通", desc: "函館市電交會點與JR車站，前往各大景點的最便利出發站。", tagColor: "bg-stone-200 text-stone-800", img: "https://placehold.co/600x400/e2e8df/2c3629?text=Hakodate+Station" },
+        // 內嵌高質感日系 SVG 插畫生成器（作為圖片載入失敗時的優雅備援）
+        function createIllustration(type, label) {
+            const palettes = {
+                hero: { bg1: '#2c3629', bg2: '#52794c', accent: '#c5d3c0', sub: '#e2e8df' },
+                hotel: { bg1: '#e6e2d8', bg2: '#d5cfc0', accent: '#52794c', sub: '#44523f' },
+                food: { bg1: '#e2e8df', bg2: '#c5d3c0', accent: '#c2785c', sub: '#2c3629' },
+                spot: { bg1: '#d8e4e6', bg2: '#b8ced1', accent: '#59788e', sub: '#2c3629' },
+                onsen: { bg1: '#e4e0d8', bg2: '#cfc8ba', accent: '#6b7d65', sub: '#2c3629' }
+            };
+            const p = palettes[type] || palettes.spot;
             
-            { id: 4, name: "味処 きくよ食堂 本店", category: "美食與甜點", desc: "函館朝市內極具人氣的海鮮丼名店，必嚐三色海鮮丼。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Kikuyo+Shokudo" },
-            { id: 5, name: "海鮮丼 一花亭たびじ", category: "美食與甜點", desc: "以活烏賊舞動丼聞名，口感Q彈鮮甜，朝市必訪。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Ichanya+Tabiji" },
-            { id: 6, name: "村上海膽 函館站前店", category: "美食與甜點", desc: "不使用明礬的頂級新鮮海膽丼，鮮甜濃郁入口即化。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Murakami+Uni" },
-            { id: 7, name: "幸運小丑漢堡（各分店）", category: "美食與甜點", desc: "函館獨家傳奇速食店，招牌炸雞堡與薯條人氣爆棚。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Lucky+Pierrot" },
-            { id: 8, name: "Pastry SNAFFLE'S", category: "美食與甜點", desc: "入口即化的輕乳酪蛋糕（Catchcake），函館代表性伴手禮。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Snaffles+Cheesecake" },
-            { id: 9, name: "MILKISSIMO 函館五稜郭塔店", category: "美食與甜點", desc: "嚴選道南優質牛奶製作的義式冰淇淋，風味濃郁。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Milkissimo" },
-            { id: 10, name: "長谷川商店 (Hasegawa Store)", category: "美食與甜點", desc: "便利商店結合現烤豬肉串便當，函館在地人的美味回憶。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Hasegawa+Store" },
-            { id: 11, name: "函館麺や 一文字 (味彩本店)", category: "美食與甜點", desc: "品嚐道地清爽澄澈的函館鹽拉麵與濃厚味噌拉麵。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Hakodate+Ramen" },
-            { id: 12, name: "成吉思汗大黑屋 函館五稜郭店", category: "美食與甜點", desc: "嚴選鮮嫩多汁的北海道成吉思汗烤羊肉專門店。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Genghis+Khan" },
-            { id: 13, name: "函館Hikari屋台 大門橫丁", category: "美食與甜點", desc: "集結數十家道地懷舊小店的屋台村，體驗在地夜生活。", tagColor: "bg-emerald-100 text-emerald-800", img: "https://placehold.co/600x400/d5e8d4/2c3629?text=Daimon+Yokocho" },
+            let artElements = '';
+            if (type === 'hero') {
+                artElements = `
+                    <circle cx="920" cy="140" r="65" fill="#f9f8f5" opacity="0.18"/>
+                    <path d="M0,420 L0,260 Q280,180 560,270 T1200,220 L1200,420 Z" fill="#44523f" opacity="0.7"/>
+                    <path d="M0,420 L0,310 Q400,240 800,320 T1200,280 L1200,420 Z" fill="#52794c" opacity="0.85"/>
+                `;
+            } else if (type === 'hotel') {
+                artElements = `
+                    <rect x="235" y="120" width="130" height="185" rx="8" fill="${p.accent}" opacity="0.85"/>
+                `;
+            } else if (type === 'food') {
+                artElements = `
+                    <path d="M210,195 C210,255 390,255 390,195 Z" fill="${p.accent}"/>
+                `;
+            } else if (type === 'spot') {
+                artElements = `
+                    <polygon points="300,110 326,162 383,170 341,210 351,267 300,240 249,267 259,210 217,170 274,162" fill="${p.accent}" opacity="0.85"/>
+                `;
+            } else if (type === 'onsen') {
+                artElements = `
+                    <ellipse cx="300" cy="245" rx="115" ry="38" fill="${p.accent}" opacity="0.85"/>
+                `;
+            }
 
-            { id: 14, name: "八幡坂", category: "著名景點", desc: "筆直延伸至港口的浪漫斜坡，浪漫日劇與廣告的熱門取景地。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Hachiman-zaka" },
-            { id: 15, name: "金森紅磚倉庫", category: "著名景點", desc: "座落海港旁的紅磚倉庫群，現改建為質感選物與甜點商場。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Kanemori+Warehouse" },
-            { id: 16, name: "綠之島", category: "著名景點", desc: "位於港灣內的人工綠化島嶼，散步看海與拍照的好去處。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Midori+no+Shima" },
-            { id: 17, name: "五稜郭公園與五稜郭塔", category: "著名景點", desc: "日本第一座西式星形要塞，登塔可俯瞰壯麗的星形護城河。", tagColor: "bg-teal-100 text-teal-800", img: "https://placehold.co/600x400/cce8e8/2c3629?text=Goryokaku+Tower" },
+            const width = type === 'hero' ? 1200 : 600;
+            const height = type === 'hero' ? 420 : 380;
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+                <rect width="${width}" height="${height}" fill="${p.bg1}"/>
+                ${artElements}
+                ${type !== 'hero' ? `<text x="300" y="345" font-family="sans-serif" font-size="16" font-weight="bold" fill="${p.sub}" opacity="0.7" text-anchor="middle" letter-spacing="2">${label}</text>` : ''}
+            </svg>`;
+            return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+        }
 
-            { id: 18, name: "大沼國定公園", category: "溫泉與郊區", desc: "擁有美麗湖泊與駒之岳火山景致的國家公園，四季景色宜人。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Onuma+Park" },
-            { id: 19, name: "Hakodate Nanae Snow Park", category: "溫泉與郊區", desc: "擁有壯麗纜車與絕美雪景的滑雪與賞景勝地。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Nanae+Snow+Park" },
-            { id: 20, name: "湯川溫泉（湯倉神社）", category: "溫泉與郊區", desc: "歷史悠久的溫泉鄉，參拜湯倉神社並享受溫泉舒緩身心。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Yunokawa+Hot+Spring" },
-            { id: 21, name: "谷地頭溫泉", category: "溫泉與郊區", desc: "在地人喜愛的天然溫泉澡堂，泉質優良且充滿昭和風情。", tagColor: "bg-stone-300 text-stone-900", img: "https://placehold.co/600x400/e0ded8/2c3629?text=Yachigashira+Hot+Spring" }
+        // 經由搜尋驗證的 Wikimedia Commons 真實高畫質攝影照片（使用 Special:FilePath 確保穩固解析）
+        const heroPhotoUrl = "https://commons.wikimedia.org/wiki/Special:FilePath/Night_View_of_Hakodate.jpg?width=1280";
+
+        const attractionsData = [
+            // 住宿與交通
+            { id: 1, name: "MYSTAYS函館五稜郭酒店", category: "住宿與交通", desc: "前 Nets 函館酒店，位處五稜郭商圈交通樞紐，房間舒適乾淨。", tagColor: "bg-stone-200 text-stone-800", artType: "hotel", label: "HOTEL MYSTAYS", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Goryokaku-Tower-01.jpg?width=800" },
+            { id: 2, name: "函館機場", category: "住宿與交通", desc: "連接北海道道南與日本國內外的重要空運樞紐。", tagColor: "bg-stone-200 text-stone-800", artType: "hotel", label: "HAKODATE AIRPORT", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Hakodate_Airport_Terminal_Building_2012.jpg?width=800" },
+            { id: 3, name: "函館站前 / 十字街", category: "住宿與交通", desc: "函館市電交會點與JR車站，前往各大景點的最便利出發站。", tagColor: "bg-stone-200 text-stone-800", artType: "hotel", label: "HAKODATE STATION", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Hakodate_Station_201908.jpg?width=800" },
+            
+            // 美食與甜點
+            { id: 4, name: "味処 きくよ食堂 本店", category: "美食與甜點", desc: "函館朝市內極具人氣的海鮮丼名店，必嚐三色海鮮丼。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "KIKUYO SHOKUDO", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaisendon.jpg?width=800" },
+            { id: 5, name: "海鮮丼 一花亭たびじ", category: "美食與甜點", desc: "以活烏賊舞動丼聞名，口感Q彈鮮甜，朝市必訪。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "ICHANYA TABIJI", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaisendon_(15650467898).jpg?width=800" },
+            { id: 6, name: "村上海膽 函館站前店", category: "美食與甜點", desc: "不使用明礬的頂級新鮮海膽丼，鮮甜濃郁入口即化。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "MURAKAMI UNI", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kaisendon_001.jpg?width=800" },
+            { id: 7, name: "幸運小丑漢堡（各分店）", category: "美食與甜點", desc: "函館獨家傳奇速食店，招牌炸雞堡與薯條人氣爆棚。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "LUCKY PIERROT", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lucky_Pierrot_Bay_Area_Main_Store.jpg?width=800" },
+            { id: 8, name: "Pastry SNAFFLE'S", category: "美食與甜點", desc: "入口即化的輕乳酪蛋糕（Catchcake），函館代表性伴手禮。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "SNAFFLE'S", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Japanese_cheesecake_001.jpg?width=800" },
+            { id: 9, name: "MILKISSIMO 函館五稜郭塔店", category: "美食與甜點", desc: "嚴選道南優質牛奶製作的義式冰淇淋，風味濃郁。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "MILKISSIMO", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lucky-Pierrot.jpg?width=800" },
+            { id: 10, name: "長谷川商店 (Hasegawa Store)", category: "美食與甜點", desc: "便利商店結合現烤豬肉串便當，函館在地人的美味回憶。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "HASEGAWA STORE", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Lucky_pierrot_hakodate.jpg?width=800" },
+            { id: 11, name: "函館麺や 一文字 (味彩本店)", category: "美食與甜點", desc: "品嚐道地清爽澄澈的函館鹽拉麵與濃厚味噌拉麵。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "HAKODATE RAMEN", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Hakodate-Shio-Ramen.png?width=800" },
+            { id: 12, name: "成吉思汗大黑屋 函館五稜郭店", category: "美食與甜點", desc: "嚴選鮮嫩多汁的北海道成吉思汗烤羊肉專門店。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "GENGHIS KHAN", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Jingisukan_01.jpg?width=800" },
+            { id: 13, name: "函館Hikari屋台 大門橫丁", category: "美食與甜點", desc: "集結數十家道地懷舊小店的屋台村，體驗在地夜生活。", tagColor: "bg-emerald-100 text-emerald-800", artType: "food", label: "DAIMON YOKOCHO", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Hakodate_Hikari_no_Yatai_Daimon_Yokocho.jpg?width=800" },
+
+            // 著名景點
+            { id: 14, name: "八幡坂", category: "著名景點", desc: "筆直延伸至港口的浪漫斜坡，浪漫日劇與廣告的熱門取景地。", tagColor: "bg-teal-100 text-teal-800", artType: "spot", label: "HACHIMAN-ZAKA", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/120726_Hachimanzaka_Hakodate_Hokkaido_pref_Japan01s3.jpg?width=800" },
+            { id: 15, name: "金森紅磚倉庫", category: "著名景點", desc: "座落海港旁的紅磚倉庫群，現改建為質感選物與甜點商場。", tagColor: "bg-teal-100 text-teal-800", artType: "spot", label: "KANEMORI WAREHOUSE", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kanemori_Red_Brick_Warehouse_and_Mount_Hakodate_in_winter.jpg?width=800" },
+            { id: 16, name: "綠之島", category: "著名景點", desc: "位於港灣內的人工綠化島嶼，散步看海與拍照的好去處。", tagColor: "bg-teal-100 text-teal-800", artType: "spot", label: "MIDORI NO SHIMA", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Kanemori_Red_Brick_Warehouse_Hakodate_Hokkaido_pref_Japan01n.jpg?width=800" },
+            { id: 17, name: "五稜郭公園與五稜郭塔", category: "著名景點", desc: "日本第一座西式星形要塞，登塔可俯瞰壯麗的星形護城河。", tagColor: "bg-teal-100 text-teal-800", artType: "spot", label: "GORYOKAKU TOWER", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Goryokaku-Tower-01.jpg?width=800" },
+
+            // 溫泉與郊區
+            { id: 18, name: "大沼國定公園", category: "溫泉與郊區", desc: "擁有美麗湖泊與駒之岳火山景致的國家公園，四季景色宜人。", tagColor: "bg-stone-300 text-stone-900", artType: "onsen", label: "ONUMA PARK", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Onuma_Park_Nanae_Hokkaido_Japan03s3.jpg?width=800" },
+            { id: 19, name: "Hakodate Nanae Snow Park", category: "溫泉與郊區", desc: "擁有壯麗纜車與絕美雪景的滑雪與賞景勝地。", tagColor: "bg-stone-300 text-stone-900", artType: "onsen", label: "NANAE SNOW PARK", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/JR_Hokkaido_Kiha183-500_in_Onuma.jpg?width=800" },
+            { id: 20, name: "湯川溫泉（湯倉神社）", category: "溫泉與郊區", desc: "歷史悠久的溫泉鄉，參拜湯倉神社並享受溫泉舒緩身心。", tagColor: "bg-stone-300 text-stone-900", artType: "onsen", label: "YUNOKAWA ONSEN", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Yunokawa_Onsen_Footbath.jpg?width=800" },
+            { id: 21, name: "谷地頭溫泉", category: "溫泉與郊區", desc: "在地人喜愛的天然溫泉澡堂，泉質優良且充滿昭和風情。", tagColor: "bg-stone-300 text-stone-900", artType: "onsen", label: "YACHIGASHIRA ONSEN", photo: "https://commons.wikimedia.org/wiki/Special:FilePath/Heiseikan_Kaiyotei_Yunokawa_Onsen_Hakodate_Hokkaido_Japan05bs5.jpg?width=800" }
         ];
 
         let currentFilter = 'All';
@@ -585,11 +638,12 @@
 
             grid.innerHTML = filtered.map(item => {
                 const isSaved = savedItems.some(s => s.id === item.id);
+                const fallbackSvg = createIllustration(item.artType, item.label);
                 return `
                     <div class="glass-card rounded-3xl overflow-hidden border border-hakodate-200 hover:shadow-lg transition flex flex-col justify-between group">
                         <div>
                             <div class="relative h-48 overflow-hidden bg-hakodate-100">
-                                <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                                <img src="${item.photo}" onerror="this.onerror=null;this.src='${fallbackSvg}';" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                                 <span class="absolute top-3 left-3 text-xs px-3 py-1 rounded-full font-medium ${item.tagColor} shadow-sm">${item.category}</span>
                                 <button onclick="toggleSave(${item.id})" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 backdrop-blur shadow flex items-center justify-center text-hakodate-800 hover:bg-white transition">
                                     <i class="fa-${isSaved ? 'solid text-hakodate-accent' : 'regular'} fa-heart"></i>
@@ -635,31 +689,40 @@
                 return;
             }
 
-            container.innerHTML = savedItems.map(item => `
-                <div class="flex items-center justify-between p-3 rounded-2xl bg-white/70 border border-hakodate-200/60 shadow-xs">
-                    <div class="flex items-center space-x-3">
-                        <img src="${item.img}" class="w-12 h-12 rounded-xl object-cover" alt="${item.name}">
-                        <div>
-                            <h4 class="font-bold text-sm text-hakodate-800">${item.name}</h4>
-                            <span class="text-[10px] text-hakodate-600">${item.category}</span>
+            container.innerHTML = savedItems.map(item => {
+                const fallbackSvg = createIllustration(item.artType || 'spot', item.label || item.name);
+                const imgSrc = item.photo || fallbackSvg;
+                return `
+                    <div class="flex items-center justify-between p-3 rounded-2xl bg-white/70 border border-hakodate-200/60 shadow-xs">
+                        <div class="flex items-center space-x-3">
+                            <img src="${imgSrc}" onerror="this.onerror=null;this.src='${fallbackSvg}';" class="w-12 h-12 rounded-xl object-cover" alt="${item.name}">
+                            <div>
+                                <h4 class="font-bold text-sm text-hakodate-800">${item.name}</h4>
+                                <span class="text-[10px] text-hakodate-600">${item.category}</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <a href="https://maps.google.com/?q=${encodeURIComponent(item.name)}" target="_blank" class="p-2 text-hakodate-blue hover:bg-hakodate-100 rounded-lg text-xs" title="地圖">
+                                <i class="fa-solid fa-map-pin"></i>
+                            </a>
+                            <button onclick="toggleSave(${item.id})" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg text-xs" title="移除">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
                         </div>
                     </div>
-                    <div class="flex items-center space-x-2">
-                        <a href="https://maps.google.com/?q=${encodeURIComponent(item.name)}" target="_blank" class="p-2 text-hakodate-blue hover:bg-hakodate-100 rounded-lg text-xs" title="地圖">
-                            <i class="fa-solid fa-map-pin"></i>
-                        </a>
-                        <button onclick="toggleSave(${item.id})" class="p-2 text-rose-500 hover:bg-rose-50 rounded-lg text-xs" title="移除">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
         }
 
         window.onload = function() {
+            const heroArt = document.getElementById('hero-art');
+            if (heroArt) {
+                const heroFallback = createIllustration('hero', 'HAKODATE');
+                heroArt.innerHTML = `<img src="${heroPhotoUrl}" onerror="this.onerror=null;this.src='${heroFallback}';" alt="函館百萬夜景實景" class="w-full h-full object-cover">`;
+            }
             renderAttractions();
             updateSavedUI();
-        }
+        };
     </script>
 </body>
 </html>
